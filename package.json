@@ -1,0 +1,11 @@
+{
+  "name": "mmm-pixelaquarium",
+  "version": "1.0.0",
+  "description": "MagicMirror² module: animated pixel-art aquarium as fullscreen background",
+  "main": "MMM-PixelAquarium.js",
+  "keywords": ["MagicMirror", "aquarium", "pixel-art", "background", "fullscreen"],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/TheLegendaryMarc/MMM-PixelAquarium"
+  }
+}
