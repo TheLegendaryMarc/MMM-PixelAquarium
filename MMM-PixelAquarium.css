@@ -1,0 +1,17 @@
+.pixel-aquarium {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100vw;
+	height: 100vh;
+	overflow: hidden;
+	z-index: 0;
+	pointer-events: none;
+	background: #04182c;
+}
+
+.pixel-aquarium canvas {
+	display: block;
+	image-rendering: crisp-edges;
+	image-rendering: pixelated;
+}

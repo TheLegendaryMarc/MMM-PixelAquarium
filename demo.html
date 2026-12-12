@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+	<meta charset="utf-8">
+	<title>MMM-PixelAquarium – Vorschau</title>
+	<link rel="stylesheet" href="MMM-PixelAquarium.css">
+	<style>
+		html, body { margin: 0; background: #000; }
+		#hint { position: fixed; right: 12px; bottom: 10px; z-index: 2; color: #fff; font: 13px sans-serif; opacity: .7; }
+	</style>
+</head>
+<body>
+	<!--
+		Standalone preview without MagicMirror. Open in a browser.
+		Options can be passed in the URL, e.g. demo.html?pixelScale=3&fps=60&showFps=true
+		Click anywhere (or press F) to drop food.
+	-->
+	<div class="pixel-aquarium"><canvas id="c"></canvas></div>
+	<div id="hint">Klick / F = füttern</div>
+	<script src="aquarium/sprites.js"></script>
+	<script src="aquarium/engine.js"></script>
+	<script>
+		var opts = {};
+		new URLSearchParams(location.search).forEach(function (v, k) {
+			try { opts[k] = JSON.parse(v); } catch (e) { opts[k] = v; }
+		});
+		var aquarium = new PixelAquarium(document.getElementById("c"), opts);
+		aquarium.start();
+		window.aquarium = aquarium;
+		document.addEventListener("click", function () { aquarium.feed(); });
+		document.addEventListener("keydown", function (e) { if (e.key === "f" || e.key === "F") aquarium.feed(); });
+	</script>
+</body>
+</html>
